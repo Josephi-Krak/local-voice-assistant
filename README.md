@@ -2,7 +2,8 @@
 
 A personal, voice-driven desktop assistant for a single Linux workstation. Wake
 word → speech-to-text → a Claude-backed "brain" with a small set of safe tools →
-local text-to-speech. Runs as a `systemd --user` service.
+local text-to-speech. Runs as a `systemd --user` service. The code package is
+still called `jarvis`, its original working name.
 
 > **Disclaimer:** Personal hobby project, built largely with Claude Code, shared
 > for ideas — not as a turnkey product. It's wired to one specific machine
