@@ -1,4 +1,4 @@
-# JARVIS — a local voice assistant for Linux
+# Local voice assistant for Linux
 
 A personal, voice-driven desktop assistant for a single Linux workstation. Wake
 word → speech-to-text → a Claude-backed "brain" with a small set of safe tools →

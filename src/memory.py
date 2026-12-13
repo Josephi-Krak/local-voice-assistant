@@ -33,16 +33,16 @@ Notes path: ~/Notes/
 
 # Services
 
-FRIDAY homelab exists on LAN (Proxmox host, multiple LXCs/VMs). JARVIS does not have tools to reach FRIDAY in this build.
-Media stack runs in VM 102 on FRIDAY: Jellyfin, Sonarr, Radarr, Prowlarr, qBittorrent.
-AdGuard runs on FRIDAY at the network level.
+A homelab exists on LAN (Proxmox host, multiple LXCs/VMs). JARVIS does not have tools to reach the homelab in this build.
+Media stack runs in a VM on the homelab: Jellyfin, Sonarr, Radarr, Prowlarr, qBittorrent.
+AdGuard runs on the homelab at the network level.
 Tailscale provides remote LAN access.
 
 # Projects
 
 JARVIS V2.1: this assistant — Claude API only, no Ollama, systemd user service. Currently in build.
 Video editing: DaVinci Resolve 20.3.2 on Nobara. Live edits on /mnt/storage, handoff to /mnt/T7.
-Homelab: FRIDAY Proxmox host. Router swap planned 2026-04-29.
+Homelab: Proxmox host. Router swap planned 2026-04-29.
 Editing Workflow / Edit Mode: Meta+E focus mode spec written, Phase 1 not built yet.
 
 # Preferences

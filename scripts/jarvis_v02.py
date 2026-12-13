@@ -19,7 +19,7 @@ SNIPPET_TURNS = 3
 
 SYSTEM_SUMMARY = (
     "Joseph on Nobara (RTX 5060 Ti 16GB, 32GB RAM, Fedora 43 / KDE 6 / Wayland). "
-    "FRIDAY homelab on LAN. Local LLMs: jarvis-fast/heavy/code via Ollama in podman."
+    "Homelab on LAN. Local LLMs: jarvis-fast/heavy/code via Ollama in podman."
 )
 
 TIER_MODEL_FILES = {
