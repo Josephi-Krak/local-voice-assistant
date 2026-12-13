@@ -1,0 +1,60 @@
+# JARVIS example config — copy to ~/.local/share/jarvis/config.yaml and edit.
+# Every section is optional; omitted keys fall back to the defaults in
+# jarvis/src/config.py. Secrets (API keys) do NOT go here — see secrets.example.
+
+audio:
+  input_source: null          # PipeWire/Pulse source name, or null to use default
+  clap_threshold: 0.5
+  clap_window_s: 0.6
+  clap_cooldown_s: 2.0
+  mute_mic_on_tts: true        # mute mic while JARVIS speaks (anti echo / self-trigger)
+
+stt:
+  model: base                  # faster-whisper model size: tiny/base/small/...
+  compute_device: cpu          # cpu or cuda
+  language: en
+  record_seconds: 5.0          # fallback fixed window if VAD disabled
+  vad_enabled: true            # stop recording on trailing silence
+  silence_tail_s: 1.2
+  max_record_s: 15.0
+  vad_rms_threshold: 0.015
+
+wake:
+  hotkey_socket: /tmp/jarvis.sock
+  oww_threshold: 0.5           # openWakeWord confidence threshold
+
+intent:
+  l2_enabled: true
+  l3_enabled: false
+
+tts:
+  enabled: false
+  piper_enabled: true
+  piper_voice_path: ~/.local/share/jarvis/data/piper/en_GB-alan-medium.onnx
+  f5tts_enabled: true
+  f5tts_reference_wav: ~/.local/share/jarvis/data/voice/reference.wav
+
+jellyfin:
+  base_url: http://YOUR_JELLYFIN_HOST:8096
+  user_id: ""                  # your Jellyfin user GUID (Dashboard > Users)
+
+logging:
+  retention_days: 14
+
+brain:
+  model: claude-sonnet-4-6
+  model_fallback: claude-haiku-4-5-20251001
+  max_tool_depth: 5
+  max_history_turns: 10
+
+cost:
+  warn_usd: 2.0
+  stop_usd: 5.0
+  state_path: ~/.local/share/jarvis/cost_state.json
+  timezone: Europe/London      # set to your own IANA timezone
+
+hot_window:
+  timeout_s: 20.0
+  max_s: 60.0
+  clip_s: 3.0
+  two_miss_close: true

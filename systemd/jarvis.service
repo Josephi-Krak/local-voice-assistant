@@ -1,0 +1,20 @@
+[Unit]
+Description=JARVIS V2.1 Voice Assistant
+After=graphical-session.target pipewire.service network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/jarvis
+ExecStart=%h/.local/share/jarvis/.venv/bin/python -m jarvis
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:%h/.local/share/jarvis/logs/jarvis.log
+StandardError=append:%h/.local/share/jarvis/logs/jarvis.log
+
+# Prevent log file growth from eating disk
+LogRateLimitIntervalSec=30
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=graphical-session.target

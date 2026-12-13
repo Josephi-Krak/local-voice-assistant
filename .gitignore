@@ -1,0 +1,25 @@
+# --- secrets & personal data: NEVER commit ---
+secrets
+secrets.local
+*.key
+config.yaml          # personal config; ship config.example.yaml instead
+memory.md            # personal assistant memory
+data/voice/reference.wav
+
+# --- runtime / generated ---
+audit.log*
+cost_state.json
+timers.json
+chroma/
+chroma_db/
+logs/
+*.bak
+*.bak.*
+
+# --- python ---
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/

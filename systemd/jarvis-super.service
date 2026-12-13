@@ -1,0 +1,24 @@
+[Unit]
+Description=JARVIS super tier — Qwen3.6-35B-A3B via atomic-llama-cpp-turboquant
+After=graphical-session.target
+
+[Service]
+Type=simple
+LimitMEMLOCK=infinity
+ExecStart=%h/scripts/atomic-llama-cpp-turboquant/build/bin/llama-server \
+    --model %h/.ollama-test/models/super/Qwen_Qwen3.6-35B-A3B-Q4_K_M.gguf \
+    --mmproj %h/.ollama-test/models/super/mmproj-F16.gguf \
+    --host 127.0.0.1 \
+    --port 8080 \
+    --n-gpu-layers 999 \
+    --n-cpu-moe 19 \
+    --no-mmap --mlock \
+    --cache-type-k turbo4 --cache-type-v turbo3 \
+    --ctx-size 128000 \
+    --flash-attn on \
+    --jinja
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
